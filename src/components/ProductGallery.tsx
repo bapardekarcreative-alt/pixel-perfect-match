@@ -71,7 +71,7 @@ export function ProductGallery() {
             aria-label={photo.name}
             onClick={() => setActive(i)}
             className={`h-2 rounded-full transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-              i === active ? "w-8 bg-primary" : "w-2 bg-border hover:bg-secondary"
+              i === active ? "w-8 bg-secondary" : "w-2 bg-border hover:bg-secondary"
             }`}
           />
         ))}

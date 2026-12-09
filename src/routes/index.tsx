@@ -2,23 +2,24 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import type { ReactNode } from "react";
 
-import logoImg from "@/assets/govanis-logo.png";
 import { ProductGallery } from "@/components/ProductGallery";
 import { brandLinks, facebookUrl, instagramUrl, type BrandLink } from "@/lib/brand-links";
+
+const brandName = "Coco Sample";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Govani's Cold Coco — A Little Chocolate. A Lot of Happiness." },
+      { title: "Coco Sample — A Little Chocolate. A Lot of Happiness." },
       {
         name: "description",
         content:
-          "Your favourite cold coco, crafted to refresh every moment. Find Govani's Cold Coco on Instagram, Facebook and at Amin Marg & Kalavad Road, Rajkot.",
+          "A little chocolate, a lot of happiness. Explore a sample cold coco brand page.",
       },
-      { property: "og:title", content: "Govani's Cold Coco" },
+      { property: "og:title", content: "Coco Sample" },
       {
         property: "og:description",
-        content: "A Little Chocolate. A Lot of Happiness. Visit us at Amin Marg & Kalavad Road, Rajkot.",
+        content: "A Little Chocolate. A Lot of Happiness. A sample cold coco brand showcase.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -52,7 +53,8 @@ function iconFor(link: BrandLink) {
 }
 
 function LinkButton({ link, delay }: { link: BrandLink; delay: number }) {
-  const title = link.kind === "location" ? `Govani's Cold Coco · ${link.label}` : link.label;
+  const title = link.kind === "location" ? `${brandName} · ${link.label}` : link.label;
+  const sublabel = link.kind === "social" ? "Social updates" : link.sublabel;
   return (
     <a
       href={link.href}
@@ -67,10 +69,10 @@ function LinkButton({ link, delay }: { link: BrandLink; delay: number }) {
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-display text-base font-semibold leading-tight sm:text-lg text-foreground">{title}</span>
-        <span className="mt-0.5 block truncate text-sm text-muted-foreground">{link.sublabel}</span>
+        <span className="mt-0.5 block truncate text-sm text-muted-foreground">{sublabel}</span>
       </span>
       <ArrowUpRight
-        className="size-5 shrink-0 text-milk transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+        className="size-5 shrink-0 text-milk transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-secondary"
         aria-hidden="true"
       />
     </a>
@@ -84,7 +86,7 @@ function SocialIcon({ href, label, children }: { href: string; label: string; ch
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="flex size-11 items-center justify-center rounded-full border border-border bg-card text-primary shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       {children}
     </a>
@@ -103,8 +105,8 @@ function Index() {
           <div className="rise relative mx-auto max-w-md lg:max-w-none" style={{ animationDelay: "150ms" }}>
             <ProductGallery />
             <div className="float-slow pointer-events-none absolute -right-2 -top-5 sm:-right-6 rounded-2xl border border-border bg-card px-5 py-3 shadow-lift">
-              <p className="font-display text-2xl font-bold leading-none text-primary">19+</p>
-              <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">Coco varieties</p>
+              <p className="font-display text-2xl font-bold leading-none text-secondary">19+</p>
+        <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">Coco varieties</p>
             </div>
           </div>
         </section>
@@ -113,21 +115,21 @@ function Index() {
         <section aria-labelledby="brand-name" className="order-1 lg:order-2">
           <header className="rise flex flex-col items-center text-center lg:items-start lg:text-left">
             <div className="rounded-full bg-card p-1.5 shadow-lift ring-1 ring-border">
-              <img
-                src={logoImg}
-                alt="Govani's Cold Coco logo"
-                width={106}
-                height={106}
-                className="size-24 rounded-full object-cover"
-              />
+              <span
+                role="img"
+                aria-label={`${brandName} dummy logo`}
+                className="flex size-24 items-center justify-center rounded-full bg-primary font-display text-2xl font-bold text-primary-foreground"
+              >
+                CS
+              </span>
             </div>
 
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.28em] text-secondary">
               Rajkot · Morbi · Ahmedabad
             </p>
-            <h1 id="brand-name" className="mt-3 font-display text-5xl font-extrabold leading-[0.95] tracking-tight text-primary sm:text-6xl">
-              Govani's
-              <span className="block italic font-medium text-milk">Cold Coco</span>
+            <h1 id="brand-name" className="mt-3 font-display text-5xl font-extrabold leading-[0.95] tracking-tight text-foreground sm:text-6xl">
+              Coco
+              <span className="block italic font-medium text-milk">Sample</span>
             </h1>
             <p className="mt-5 font-display text-xl font-semibold text-foreground sm:text-2xl">
               A Little Chocolate. A Lot of Happiness.
@@ -168,7 +170,7 @@ function Index() {
       </main>
 
       <footer className="pb-8 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Govani's Cold Coco. Made with chocolate.
+        © {new Date().getFullYear()} Coco Sample. Made with chocolate.
       </footer>
     </div>
   );

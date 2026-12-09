@@ -81,8 +81,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Govani's Cold Coco" },
-      { name: "description", content: "Handcrafted cold coco in Rajkot." },
+      { title: "Coco Sample" },
+      { name: "description", content: "A sample cold coco brand showcase." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
